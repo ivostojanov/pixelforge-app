@@ -47,11 +47,15 @@ services:
     worker:
         <<: *app
         command: ['php', 'artisan', 'queue:work', '--sleep=1', '--tries=1', '--max-time=3600']
+        healthcheck:
+            disable: true # the image's check probes the web server, which this container doesn't run
 
     # Runs pixelforge:sync every minute (polling fallback for missed webhooks).
     scheduler:
         <<: *app
         command: ['php', 'artisan', 'schedule:work']
+        healthcheck:
+            disable: true
 
     postgres:
         image: postgres:17-alpine
