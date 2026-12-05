@@ -39,6 +39,14 @@ jobs:
       - name: PSR-12 (PHP_CodeSniffer)
         run: vendor/bin/phpcs
 
+      # @/routes and @/actions are generated (and gitignored). Without them
+      # ESLint can't resolve those imports and misjudges the import order.
+      - name: Generate Wayfinder routes
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan wayfinder:generate --with-form
+
       - name: ESLint
         run: npm run lint:check
 
