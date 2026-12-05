@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'pixelforge' => [
+        'base_url' => env('PIXELFORGE_BASE_URL', 'https://pixelforge.promptedit.dev/v1'),
+        'api_key' => env('PIXELFORGE_API_KEY'),
+        'webhook_secret' => env('PIXELFORGE_WEBHOOK_SECRET', ''),
+        'webhook_tolerance' => (int) env('PIXELFORGE_WEBHOOK_TOLERANCE', 300),
+        'timeout' => (int) env('PIXELFORGE_TIMEOUT', 15),
+        // User price = provider cost x (1 + markup). 2500 basis points = 25%.
+        'markup_bps' => (int) env('PIXELFORGE_MARKUP_BPS', 2500),
+    ],
+
 ];
