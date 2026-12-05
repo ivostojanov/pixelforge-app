@@ -7,10 +7,11 @@ use App\Services\GenerationSubmitter;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Testing\TestResponse;
 
 const PROMPT = 'A lighthouse on a cliff at dawn, oil painting'; // 45 characters
 
-function generate(array $overrides = []): Illuminate\Testing\TestResponse
+function generate(array $overrides = []): TestResponse
 {
     return test()->post('/generations', [
         'prompt' => PROMPT,

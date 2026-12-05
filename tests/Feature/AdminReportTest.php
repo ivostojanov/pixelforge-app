@@ -1,8 +1,8 @@
 <?php
 
-use App\Enums\GenerationStatus;
 use App\Models\Generation;
 use App\Models\User;
+use App\Pricing\CostCalculator;
 use Illuminate\Support\Facades\Http;
 
 function usageDay(string $date, int $generations, string $cost): array
@@ -17,7 +17,7 @@ function finishedGeneration(User $user, string $completedAt, int $cost, string $
         'status' => $status,
         'completed_at' => $completedAt,
         'provider_cost_nano' => $status === 'succeeded' ? $cost : 0,
-        'price_nano' => $status === 'succeeded' ? app(App\Pricing\CostCalculator::class)->userPrice($cost) : 0,
+        'price_nano' => $status === 'succeeded' ? app(CostCalculator::class)->userPrice($cost) : 0,
     ]);
 }
 

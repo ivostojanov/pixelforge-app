@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-vue-next';
+import { Link, usePage } from '@inertiajs/vue3';
+import { BarChart3, Coins, History, Sparkles } from 'lucide-vue-next';
+import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
 import {
@@ -14,29 +14,21 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { report } from '@/routes/admin';
+import { index as credits } from '@/routes/credits';
+import { create, index as history } from '@/routes/generations';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+const page = usePage();
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
-];
+const mainNavItems = computed<NavItem[]>(() => [
+    { title: 'Generate', href: create(), icon: Sparkles },
+    { title: 'History', href: history(), icon: History },
+    { title: 'Credits', href: credits(), icon: Coins },
+    ...(page.props.auth.isAdmin
+        ? [{ title: 'Admin report', href: report(), icon: BarChart3 }]
+        : []),
+]);
 </script>
 
 <template>
@@ -45,7 +37,7 @@ const footerNavItems: NavItem[] = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="dashboard()">
+                        <Link :href="create()">
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
@@ -58,7 +50,23 @@ const footerNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton as-child tooltip="Credit balance">
+                        <Link :href="credits()" data-test="sidebar-balance">
+                            <Coins />
+                            <span class="flex w-full justify-between">
+                                <span class="text-muted-foreground"
+                                    >Balance</span
+                                >
+                                <span class="font-medium tabular-nums">{{
+                                    page.props.auth.credits
+                                }}</span>
+                            </span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
             <NavUser />
         </SidebarFooter>
     </Sidebar>

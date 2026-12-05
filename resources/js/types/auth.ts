@@ -11,6 +11,8 @@ export type User = {
 
 export type Auth = {
     user: User;
+    credits: string | null;
+    isAdmin: boolean;
 };
 
 export type TwoFactorConfigContent = {

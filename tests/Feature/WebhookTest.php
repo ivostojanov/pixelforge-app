@@ -6,6 +6,7 @@ use App\Models\Generation;
 use App\Models\WebhookEvent;
 use App\Pixelforge\WebhookSignature;
 use App\Services\CreditLedger;
+use App\Services\GenerationLifecycle;
 
 /**
  * A generation that Pixelforge accepted, with its max price held from the
@@ -181,7 +182,7 @@ describe('out of order', function () {
             ->and($generation->price_nano)->toBe(SUCCEEDED_PRICE);
 
         // Now the create response finally lands, still saying "queued".
-        app(App\Services\GenerationLifecycle::class)->apply($generation, generationObject('queued', ['id' => 'gen_early']));
+        app(GenerationLifecycle::class)->apply($generation, generationObject('queued', ['id' => 'gen_early']));
 
         expect($generation->fresh()->status)->toBe(GenerationStatus::Succeeded)
             ->and($generation->creditTransactions()->where('type', CreditTransactionType::Charge)->count())->toBe(1);
