@@ -21,7 +21,8 @@ class PixelforgeClient
         private readonly string $baseUrl,
         private readonly ?string $apiKey,
         private readonly int $timeoutSeconds = 15,
-    ) {}
+    ) {
+    }
 
     /**
      * POST /v1/generations. Returns the generation object (202 Accepted).
@@ -47,7 +48,7 @@ class PixelforgeClient
      */
     public function getGeneration(string $id): array
     {
-        return $this->send(fn (PendingRequest $http) => $http->get('generations/'.rawurlencode($id)));
+        return $this->send(fn (PendingRequest $http) => $http->get('generations/' . rawurlencode($id)));
     }
 
     /**
@@ -79,7 +80,7 @@ class PixelforgeClient
      */
     private function send(callable $request): array
     {
-        $http = Http::baseUrl(rtrim($this->baseUrl, '/').'/')
+        $http = Http::baseUrl(rtrim($this->baseUrl, '/') . '/')
             ->acceptJson()
             ->asJson()
             ->connectTimeout(5)

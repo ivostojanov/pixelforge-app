@@ -33,7 +33,8 @@ class GenerationSubmitter
     public function __construct(
         private readonly PixelforgeClient $client,
         private readonly GenerationLifecycle $lifecycle,
-    ) {}
+    ) {
+    }
 
     public function attempt(Generation $generation): SubmissionOutcome
     {

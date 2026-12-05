@@ -48,6 +48,6 @@ class CreditsController extends Controller
         $amount = Nanodollars::fromDollars($input['dollars']);
         $ledger->purchase($request->user(), $amount);
 
-        return back()->with('status', 'Added '.Nanodollars::format($amount).' of credits.');
+        return back()->with('status', 'Added ' . Nanodollars::format($amount) . ' of credits.');
     }
 }

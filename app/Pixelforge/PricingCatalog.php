@@ -20,7 +20,9 @@ class PricingCatalog
 
     private const LAST_KNOWN_KEY = 'pixelforge.pricing.last_known';
 
-    public function __construct(private readonly PixelforgeClient $client) {}
+    public function __construct(private readonly PixelforgeClient $client)
+    {
+    }
 
     public function current(): PricingTable
     {

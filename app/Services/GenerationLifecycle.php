@@ -7,8 +7,8 @@ use App\Models\Generation;
 use App\Pricing\CostCalculator;
 use App\Pricing\Rates;
 use App\Pricing\TokenUsage;
+use Carbon\CarbonImmutable;
 use DateTimeInterface;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use UnexpectedValueException;
 
@@ -27,7 +27,8 @@ class GenerationLifecycle
     public function __construct(
         private readonly CostCalculator $calculator,
         private readonly CreditLedger $ledger,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array<string, mixed>  $object  A Pixelforge generation object.
@@ -166,8 +167,8 @@ class GenerationLifecycle
         }
     }
 
-    private function time(?string $value): ?Carbon
+    private function time(?string $value): ?CarbonImmutable
     {
-        return $value ? Carbon::parse($value)->utc() : null;
+        return $value ? CarbonImmutable::parse($value)->utc() : null;
     }
 }

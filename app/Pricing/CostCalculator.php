@@ -17,7 +17,9 @@ final class CostCalculator
 
     private const BPS = 10_000;
 
-    public function __construct(private readonly int $markupBps) {}
+    public function __construct(private readonly int $markupBps)
+    {
+    }
 
     /**
      * What Pixelforge charges us. With rates quoted to at most three decimals

@@ -22,7 +22,7 @@ final class ErrorMessages
             'rate_limit_exceeded', 'concurrency_limit_exceeded', 'overloaded', self::GAVE_UP_BUSY => "Pixelforge was too busy to take this generation, even after several retries. Please try again in a minute. {$notCharged}",
             'generation_failed' => "The model couldn't produce an image for this prompt. Try changing it. {$notCharged}",
             'internal_error' => "Pixelforge hit an internal error while generating. Retrying usually works. {$notCharged}",
-            default => trim(($providerMessage ?: 'Something went wrong.').' '.$notCharged),
+            default => trim(($providerMessage ?: 'Something went wrong.') . ' ' . $notCharged),
         };
     }
 }

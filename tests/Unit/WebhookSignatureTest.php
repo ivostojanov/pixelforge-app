@@ -11,7 +11,7 @@ beforeEach(function () {
 });
 
 it('accepts a valid signature over "t.rawbody"', function () {
-    $header = 't='.$this->now.',v1='.hash_hmac('sha256', $this->now.'.'.$this->body, $this->secret);
+    $header = 't=' . $this->now . ',v1=' . hash_hmac('sha256', $this->now . '.' . $this->body, $this->secret);
 
     $this->verifier->verify($this->body, $header, now: $this->now);
 })->throwsNoExceptions();

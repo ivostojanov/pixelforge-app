@@ -4,4 +4,6 @@ namespace App\Pixelforge;
 
 use RuntimeException;
 
-class InvalidWebhookSignature extends RuntimeException {}
+class InvalidWebhookSignature extends RuntimeException
+{
+}

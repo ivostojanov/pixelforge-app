@@ -33,7 +33,7 @@ class PixelforgeApiException extends RuntimeException
 
         return new self(
             status: $response->status(),
-            errorCode: (string) ($error['code'] ?? 'http_'.$response->status()),
+            errorCode: (string) ($error['code'] ?? 'http_' . $response->status()),
             errorType: (string) ($error['type'] ?? 'unknown'),
             message: (string) ($error['message'] ?? "Pixelforge returned HTTP {$response->status()}."),
             param: $error['param'] ?? null,

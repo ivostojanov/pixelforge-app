@@ -24,7 +24,7 @@ class ReportController extends Controller
 
         if ($start > $end || $start->diffInDays($end) >= ProfitReport::MAX_DAYS) {
             throw ValidationException::withMessages([
-                'start' => 'Choose a start date on or before the end date, at most '.ProfitReport::MAX_DAYS.' days apart.',
+                'start' => 'Choose a start date on or before the end date, at most ' . ProfitReport::MAX_DAYS . ' days apart.',
             ]);
         }
 

@@ -18,7 +18,9 @@ use Illuminate\Support\Facades\Log;
  */
 class WebhookProcessor
 {
-    public function __construct(private readonly GenerationLifecycle $lifecycle) {}
+    public function __construct(private readonly GenerationLifecycle $lifecycle)
+    {
+    }
 
     /**
      * @param  array<string, mixed>  $event

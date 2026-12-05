@@ -18,7 +18,9 @@ class SubmitGeneration implements ShouldQueue
 
     public int $tries = 1;
 
-    public function __construct(public readonly int $generationId) {}
+    public function __construct(public readonly int $generationId)
+    {
+    }
 
     public function handle(GenerationSubmitter $submitter): void
     {

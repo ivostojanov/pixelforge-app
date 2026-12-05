@@ -26,7 +26,11 @@ class CreditLedger
     public function purchase(User $user, int $amount): void
     {
         DB::transaction(fn () => $this->record(
-            $user->id, null, CreditTransactionType::Purchase, $amount, 'Bought '.Nanodollars::format($amount).' of credits',
+            $user->id,
+            null,
+            CreditTransactionType::Purchase,
+            $amount,
+            'Bought ' . Nanodollars::format($amount) . ' of credits',
         ));
     }
 
@@ -51,8 +55,11 @@ class CreditLedger
         }
 
         $this->record(
-            $generation->user_id, $generation->id, CreditTransactionType::Hold,
-            -$generation->max_price_nano, 'Reserved for generation (maximum price)',
+            $generation->user_id,
+            $generation->id,
+            CreditTransactionType::Hold,
+            -$generation->max_price_nano,
+            'Reserved for generation (maximum price)',
         );
     }
 
@@ -71,16 +78,22 @@ class CreditLedger
         }
 
         $this->record(
-            $generation->user_id, $generation->id, CreditTransactionType::Release,
-            -$held, 'Reservation released',
+            $generation->user_id,
+            $generation->id,
+            CreditTransactionType::Release,
+            -$held,
+            'Reservation released',
         );
     }
 
     public function charge(Generation $generation, int $price): void
     {
         $this->record(
-            $generation->user_id, $generation->id, CreditTransactionType::Charge,
-            -$price, 'Generation succeeded',
+            $generation->user_id,
+            $generation->id,
+            CreditTransactionType::Charge,
+            -$price,
+            'Generation succeeded',
         );
     }
 

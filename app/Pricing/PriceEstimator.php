@@ -12,7 +12,9 @@ namespace App\Pricing;
  */
 final class PriceEstimator
 {
-    public function __construct(private readonly CostCalculator $calculator) {}
+    public function __construct(private readonly CostCalculator $calculator)
+    {
+    }
 
     public function estimate(
         PricingTable $table,

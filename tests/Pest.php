@@ -116,9 +116,9 @@ function generationObject(string $status = 'queued', array $overrides = []): arr
 function webhookEvent(array $object, ?string $eventId = null): array
 {
     return [
-        'id' => $eventId ?? 'evt_'.Str::ulid(),
+        'id' => $eventId ?? 'evt_' . Str::ulid(),
         'object' => 'event',
-        'type' => 'generation.'.$object['status'],
+        'type' => 'generation.' . $object['status'],
         'created_at' => '2026-11-04T14:03:29Z',
         'data' => ['object' => $object],
     ];

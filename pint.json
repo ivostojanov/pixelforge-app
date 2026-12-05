@@ -1,3 +1,17 @@
 {
-    "preset": "laravel"
+    "preset": "laravel",
+    "rules": {
+        "concat_space": {
+            "spacing": "one"
+        },
+        "new_with_parentheses": {
+            "anonymous_class": false,
+            "named_class": true
+        },
+        "single_line_empty_body": false,
+        "single_trait_insert_per_statement": true,
+        "class_definition": {
+            "space_before_parenthesis": true
+        }
+    }
 }

@@ -15,7 +15,8 @@ final class WebhookSignature
     public function __construct(
         private readonly string $secret,
         private readonly int $toleranceSeconds = 300,
-    ) {}
+    ) {
+    }
 
     /**
      * @throws InvalidWebhookSignature
@@ -59,7 +60,7 @@ final class WebhookSignature
      */
     public static function header(string $payload, int $timestamp, string $secret): string
     {
-        return "t={$timestamp},v1=".self::sign($payload, $timestamp, $secret);
+        return "t={$timestamp},v1=" . self::sign($payload, $timestamp, $secret);
     }
 
     /**

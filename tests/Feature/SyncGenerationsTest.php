@@ -50,9 +50,12 @@ it('records failures found by polling as free', function () {
 it('stops polling when rate limited', function () {
     stuckGeneration('gen_a');
     stuckGeneration('gen_b');
-    Http::fake(['pixelforge.test/v1/generations/*' => Http::response(
-        ['error' => ['type' => 'rate_limit_error', 'code' => 'rate_limit_exceeded', 'message' => 'Slow down.']], 429, ['Retry-After' => '30'],
-    )]);
+    $rateLimited = Http::response(
+        ['error' => ['type' => 'rate_limit_error', 'code' => 'rate_limit_exceeded', 'message' => 'Slow down.']],
+        429,
+        ['Retry-After' => '30'],
+    );
+    Http::fake(['pixelforge.test/v1/generations/*' => $rateLimited]);
 
     $this->artisan('pixelforge:sync')->assertSuccessful();
 

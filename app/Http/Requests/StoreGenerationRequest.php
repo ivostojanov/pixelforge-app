@@ -34,10 +34,10 @@ class StoreGenerationRequest extends FormRequest
         $pricing = app(PricingCatalog::class)->current();
 
         return [
-            'prompt' => ['required', 'string', 'max:'.self::MAX_PROMPT_LENGTH],
+            'prompt' => ['required', 'string', 'max:' . self::MAX_PROMPT_LENGTH],
             'size' => ['required', 'string', Rule::in($pricing->sizes())],
             'quality' => ['required', 'string', Rule::in($pricing->qualities())],
-            'reference_images' => ['array', 'max:'.self::MAX_REFERENCE_IMAGES],
+            'reference_images' => ['array', 'max:' . self::MAX_REFERENCE_IMAGES],
             'reference_images.*' => ['string', 'url:http,https', 'max:2048'],
         ];
     }

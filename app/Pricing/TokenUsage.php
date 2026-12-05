@@ -9,7 +9,8 @@ final readonly class TokenUsage
         public int $inputImage,
         public int $output,
         public int $reasoning,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array{input_text_tokens: int, input_image_tokens: int, output_tokens: int, reasoning_tokens: int}  $usage

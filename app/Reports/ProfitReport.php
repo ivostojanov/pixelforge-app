@@ -21,7 +21,9 @@ class ProfitReport
 {
     public const MAX_DAYS = 92;
 
-    public function __construct(private readonly PixelforgeClient $client) {}
+    public function __construct(private readonly PixelforgeClient $client)
+    {
+    }
 
     /**
      * @return array<string, mixed>
@@ -94,7 +96,7 @@ class ProfitReport
         } catch (Throwable $e) {
             report($e);
 
-            return [null, 'Could not load GET /v1/usage from Pixelforge: '.$e->getMessage()];
+            return [null, 'Could not load GET /v1/usage from Pixelforge: ' . $e->getMessage()];
         }
 
         $byDay = [];

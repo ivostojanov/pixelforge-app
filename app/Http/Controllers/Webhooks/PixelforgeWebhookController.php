@@ -27,7 +27,7 @@ class PixelforgeWebhookController
         try {
             $signature->verify($payload, $request->header('Pixelforge-Signature'));
         } catch (InvalidWebhookSignature $e) {
-            Log::warning('Rejected Pixelforge webhook: '.$e->getMessage());
+            Log::warning('Rejected Pixelforge webhook: ' . $e->getMessage());
 
             return response()->json(['error' => 'invalid_signature'], 400);
         }

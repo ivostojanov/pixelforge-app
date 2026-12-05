@@ -13,7 +13,7 @@ function usageDay(string $date, int $generations, string $cost): array
 
 function finishedGeneration(User $user, string $completedAt, int $cost, string $status = 'succeeded'): Generation
 {
-    return Generation::factory()->queued('gen_'.uniqid())->for($user)->create([
+    return Generation::factory()->queued('gen_' . uniqid())->for($user)->create([
         'status' => $status,
         'completed_at' => $completedAt,
         'provider_cost_nano' => $status === 'succeeded' ? $cost : 0,

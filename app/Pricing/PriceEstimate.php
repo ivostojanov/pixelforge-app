@@ -13,7 +13,8 @@ final readonly class PriceEstimate
         public int $maxCost,
         public int $expectedPrice,
         public int $maxPrice,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array<string, mixed>

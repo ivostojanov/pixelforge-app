@@ -18,7 +18,8 @@ final readonly class PricingTable
         public int $tokensPerReferenceImage,
         public array $outputTokens,
         public array $reasoningTokens,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array<string, mixed>  $pricing  The GET /v1/pricing response body.

@@ -28,7 +28,8 @@ class GenerationController extends Controller
     public function __construct(
         private readonly PricingCatalog $pricing,
         private readonly PriceEstimator $estimator,
-    ) {}
+    ) {
+    }
 
     public function create(Request $request): Response
     {
@@ -53,14 +54,18 @@ class GenerationController extends Controller
         $pricing = $this->pricing->current();
 
         $input = $request->validate([
-            'prompt_length' => ['required', 'integer', 'min:0', 'max:'.StoreGenerationRequest::MAX_PROMPT_LENGTH],
+            'prompt_length' => ['required', 'integer', 'min:0', 'max:' . StoreGenerationRequest::MAX_PROMPT_LENGTH],
             'size' => ['required', Rule::in($pricing->sizes())],
             'quality' => ['required', Rule::in($pricing->qualities())],
-            'reference_images' => ['required', 'integer', 'min:0', 'max:'.StoreGenerationRequest::MAX_REFERENCE_IMAGES],
+            'reference_images' => ['required', 'integer', 'min:0', 'max:' . StoreGenerationRequest::MAX_REFERENCE_IMAGES],
         ]);
 
         $estimate = $this->estimator->estimate(
-            $pricing, (int) $input['prompt_length'], $input['size'], $input['quality'], (int) $input['reference_images'],
+            $pricing,
+            (int) $input['prompt_length'],
+            $input['size'],
+            $input['quality'],
+            (int) $input['reference_images'],
         );
 
         return response()->json([

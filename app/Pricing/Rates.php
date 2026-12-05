@@ -18,7 +18,8 @@ final readonly class Rates
         public int $inputImage,
         public int $output,
         public int $reasoning,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array{input_text_tokens: string, input_image_tokens: string, output_tokens: string, reasoning_tokens: string}  $rates

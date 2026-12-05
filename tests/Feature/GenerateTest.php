@@ -181,8 +181,8 @@ describe('retries', function () {
 
     it('gives up after a capped number of attempts and charges nothing', function () {
         Queue::fake();
-        fakeCreate(...array_fill(0, GenerationSubmitter::MAX_ATTEMPTS,
-            pixelforgeError(503, 'api_error', 'overloaded', 'Overloaded.', ['Retry-After' => '2'])));
+        $overloaded = pixelforgeError(503, 'api_error', 'overloaded', 'Overloaded.', ['Retry-After' => '2']);
+        fakeCreate(...array_fill(0, GenerationSubmitter::MAX_ATTEMPTS, $overloaded));
 
         generate();
         $generation = Generation::sole();
