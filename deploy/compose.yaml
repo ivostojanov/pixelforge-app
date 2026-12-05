@@ -1,0 +1,74 @@
+# Production stack for a single server. Run every command from this directory:
+#
+#   cp .env.example .env        # then fill it in (APP_KEY, DB_PASSWORD, Pixelforge key + secret)
+#   docker compose up -d --build
+#
+# Deploying a new version: update the code, then `docker compose up -d --build`.
+# The one-off "migrate" service runs migrations before the app, worker and scheduler start.
+
+name: pixelforge
+
+x-app: &app
+    build:
+        context: ..
+        dockerfile: deploy/Dockerfile
+    image: pixelforge-app
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+        migrate:
+            condition: service_completed_successfully
+
+services:
+    migrate:
+        image: pixelforge-app
+        build:
+            context: ..
+            dockerfile: deploy/Dockerfile
+        env_file: .env
+        command: ['php', 'artisan', 'migrate', '--force']
+        restart: 'no'
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    app:
+        <<: *app
+        ports:
+            - '80:80'
+            - '443:443'
+            - '443:443/udp'
+        volumes:
+            # Caddy's TLS certificates; losing them means re-issuing on every start.
+            - caddy-data:/data
+            - caddy-config:/config
+
+    # Runs delayed submission retries (429/503 with Retry-After).
+    worker:
+        <<: *app
+        command: ['php', 'artisan', 'queue:work', '--sleep=1', '--tries=1', '--max-time=3600']
+
+    # Runs pixelforge:sync every minute (polling fallback for missed webhooks).
+    scheduler:
+        <<: *app
+        command: ['php', 'artisan', 'schedule:work']
+
+    postgres:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: '${DB_DATABASE:?set DB_DATABASE in deploy/.env}'
+            POSTGRES_USER: '${DB_USERNAME:?set DB_USERNAME in deploy/.env}'
+            POSTGRES_PASSWORD: '${DB_PASSWORD:?set DB_PASSWORD in deploy/.env}'
+        volumes:
+            - pg-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+volumes:
+    pg-data:
+    caddy-data:
+    caddy-config:

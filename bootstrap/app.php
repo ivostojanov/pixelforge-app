@@ -21,7 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
         // Laravel Cloud (and most PaaS hosts) terminate TLS at a proxy in front of the app.
-        $middleware->trustProxies(at: '*');
+        // On a server where nothing sits in front of the app, set TRUSTED_PROXIES=127.0.0.1.
+        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*'));
 
         $middleware->web(append: [
             HandleAppearance::class,
