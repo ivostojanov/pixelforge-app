@@ -160,7 +160,27 @@ retries with Retry-After, polling and the reconciliation report.
 Useful test prompts: `[fail]` (accepted then fails, free), `[slow]` (60–90 s), `[duplicate]` (every webhook twice),
 `[blocked]` (400), `[overloaded]` (503).
 
-## Deploying (Laravel Cloud)
+## Deploying
+
+### Single server with Docker (how the live demo runs)
+
+`deploy/` holds a production stack built from one image:
+- FrankenPHP (PHP 8.4 with Caddy, which gets a Let's Encrypt certificate automatically)
+- a queue worker and a scheduler
+- Postgres 17
+- a one-off `migrate` service that runs first
+
+```bash
+cd deploy
+cp .env.example .env   # APP_KEY, SERVER_NAME/APP_URL, DB_PASSWORD, Pixelforge key + webhook secret
+docker compose up -d --build
+docker compose exec app php artisan app:make-admin you@example.com
+```
+
+Without a domain, `<ip-with-dashes>.sslip.io` resolves to the server and still gets a real certificate.
+Deploying a new version is copying the code and running `docker compose up -d --build` again.
+
+### Laravel Cloud
 
 1. Create an app from this repository, with a Postgres database attached.
 2. Environment variables: `PIXELFORGE_API_KEY` and `PIXELFORGE_WEBHOOK_SECRET` from a **separate "deployed" API key**.
