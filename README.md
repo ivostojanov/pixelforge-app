@@ -178,7 +178,17 @@ docker compose exec app php artisan app:make-admin you@example.com
 ```
 
 Without a domain, `<ip-with-dashes>.sslip.io` resolves to the server and still gets a real certificate.
-Deploying a new version is copying the code and running `docker compose up -d --build` again.
+
+**Continuous deployment.** `.github/workflows/ci.yml` runs Pint, PSR-12 (phpcs), ESLint, Prettier, vue-tsc,
+PHPStan and the Unit and Feature suites on every push and pull request. A push to `main` that passes all of
+them is deployed by the `deploy` job: it SSHes to the server with a key that can only run
+`/usr/local/sbin/deploy-app pixelforge <sha>`. That script checks the commit is on `main`, checks it out in
+`/root/pixelforge-app` (a clone of this repo; `deploy/.env` and `deploy/compose.override.yaml` stay
+server-only), runs `docker compose up -d --build` and waits for the app to be healthy and `/up` to answer.
+The key and host live in the repository's `production` environment, which only `main` can deploy to.
+
+To roll back, re-run the `deploy` job of an older run. To deploy by hand on the server:
+`deploy-app pixelforge <full commit sha>`.
 
 ### Laravel Cloud
 
